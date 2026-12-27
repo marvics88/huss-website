@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowRight, Check, ChevronDown, Copy, ExternalLink, Menu, X } from 'lucide-react';
 import { ASSETS, CONTRACT_ADDRESS, EXPLORER_URL, SOCIALS } from './config';
+import { Analytics } from '@vercel/analytics/react';
 
 type GalleryItem = { src: string; alt: string; title: string; tag: string; className?: string };
 const allocations = [
@@ -103,6 +104,7 @@ function App() {
 
     {toast && <div className="toast" role="status"><span>{address && toast.includes('copied') ? <Check size={16} /> : <span className="toast-dot" />}</span>{toast}</div>}
     {active && <div className="lightbox" role="dialog" aria-modal="true" aria-label={active.title} onClick={() => setActive(null)}><button className="lightbox-close" aria-label="Close image" onClick={() => setActive(null)}><X /></button><div className="lightbox-content" onClick={(e) => e.stopPropagation()}><img src={active.src} alt={active.alt} /><div className="lightbox-caption"><span>{active.tag}</span><strong>{active.title}</strong></div></div></div>}
+    <Analytics />
   </>;
 }
 
