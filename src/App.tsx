@@ -23,7 +23,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
   const address = CONTRACT_ADDRESS.trim();
-  const caLabel = address || 'LAUNCHES SOON';
+  const caLabel = address || 'LAUNCH: JAN 20 . 22:00 UTC';
 
   async function copyAddress() {
     if (!address) { setToast('Pending Stealth Deployment'); return; }
