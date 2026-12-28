@@ -46,6 +46,34 @@ function App() {
   }, [active]);
 
   return <>
+    <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: -10,
+          overflow: 'hidden',
+          backgroundColor: '#000',
+        }}
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster="/assets/IMG_1194.jpeg"
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        >
+          <source src="/assets/bg-video.mp4" type="video/mp4" />
+        </video>
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.65)',
+          }}
+        />
+      </div>
     <header className="nav-wrap">
       <nav className="nav container" aria-label="Main navigation">
         <a className="brand" href="#top" aria-label="HUSS home"><img src={ASSETS.feather} alt="" /><span>$HUSS<span className="brand-dot">.</span></span></a>
