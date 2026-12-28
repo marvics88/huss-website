@@ -61,8 +61,14 @@ const videoRef = useRef<HTMLVideoElement | null>(null);
   useEffect(() => {
   const el = videoRef.current;
   if (!el) return;
+  el.defaultMuted = true;
   el.muted = true;
-  el.play().catch(() => {});
+  const startVideo = () => {
+    el.play().catch(() => {});
+  };
+  startVideo();
+  el.addEventListener('loadeddata', startVideo, { once: true });
+  return () => el.removeEventListener('loadeddata', startVideo);
 }, []);
   return <>
     <div
