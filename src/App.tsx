@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, Check, ChevronDown, Copy, ExternalLink, Menu, X } from 'lucide-react';
 import { ASSETS, CONTRACT_ADDRESS, EXPLORER_URL, SOCIALS } from './config';
 import { Analytics } from '@vercel/analytics/react';
@@ -44,7 +44,20 @@ function App() {
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
   }, [active]);
+const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isMuted, setIsMuted] = useState(true);
 
+  const toggleAudio = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    const nextMuted = !isMuted;
+    el.muted = nextMuted;
+    if (!nextMuted) {
+      el.volume = 0.6;
+      el.play().catch(() => {});
+    }
+    setIsMuted(nextMuted);
+  };
   return <>
     <div
         style={{
@@ -55,7 +68,7 @@ function App() {
           backgroundColor: '#000',
         }}
       >
-        <video
+        <video ref={videoRef}
           autoPlay
           loop
           muted
@@ -81,7 +94,7 @@ function App() {
           <a href="#lore" onClick={() => setMenuOpen(false)}>Lore</a><a href="#tokenomics" onClick={() => setMenuOpen(false)}>Tokenomics</a><a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a><a href="#launch" onClick={() => setMenuOpen(false)}>Launch</a>
           <div className="mobile-social"><SocialLinks /></div>
         </div>
-        <div className="nav-actions"><SocialLinks /><button className="ca-pill" onClick={copyAddress} aria-label="Copy contract address"><span className="ca-pill-dot" />CA: {address ? 'READY' : 'LAUNCHING JAN 20'}<Copy size={13} /></button></div>
+        <div className="nav-actions"><SocialLinks /><button className="ca-pill" onClick={copyAddress} aria-label="Copy contract address"><span className="ca-pill-dot" />CA: {address ? 'READY' : 'LAUNCHING JAN 20'}<Copy size={13} /></button><button type="button" onClick={toggleAudio} className="ca-pill">{isMuted ? 'Sound Off' : 'Sound On'}</button></div>
         <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </nav>
     </header>
