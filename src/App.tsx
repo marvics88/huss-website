@@ -58,6 +58,12 @@ const videoRef = useRef<HTMLVideoElement | null>(null);
     }
     setIsMuted(nextMuted);
   };
+  useEffect(() => {
+  const el = videoRef.current;
+  if (!el) return;
+  el.muted = true;
+  el.play().catch(() => {});
+}, []);
   return <>
     <div
         style={{
