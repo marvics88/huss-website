@@ -62,7 +62,7 @@ function App() {
       <section className="hero container">
         <div className="hero-copy">
           <div className="eyebrow"><span className="live-dot" /> CUSTOM DEV CONTRACT <i /> STEALTH LAUNCH</div>
-          <h1>HUSS<br /><span>HUSS HUSS</span><sup>™</sup></h1>
+          <h1>HUSS<br /><span>HERO</span><sup>™</sup></h1>
           <p className="hero-lede">One court. One neighborhood.<br /><strong>Everybody knows the chant.</strong></p>
           <div className="hero-tags"><span className="ticker-tag">$HUSS</span><span className="chain-tag">ROBINHOOD CHAIN <span>·</span> 4663</span></div>
           <div className="hero-buttons"><a className="button button-green" href="#launch">Enter the neighborhood <ArrowRight size={17} /></a><button className="button button-outline" onClick={copyAddress}><Copy size={16} /> Copy CA</button></div>
