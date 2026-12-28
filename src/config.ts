@@ -12,6 +12,6 @@ export const ASSETS = {
 } as const;
 
 export const SOCIALS = {
-  x: 'https://x.com/larpniverserh?s=11',
-  telegram: 'https://t.me/HussHussRH',
+  x: 'https://x.com/huss_hero?s=11',
+  telegram: 'https://t.me/HussHero1',
 } as const;
