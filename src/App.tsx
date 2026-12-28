@@ -53,7 +53,7 @@ function App() {
           <a href="#lore" onClick={() => setMenuOpen(false)}>Lore</a><a href="#tokenomics" onClick={() => setMenuOpen(false)}>Tokenomics</a><a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a><a href="#launch" onClick={() => setMenuOpen(false)}>Launch</a>
           <div className="mobile-social"><SocialLinks /></div>
         </div>
-        <div className="nav-actions"><SocialLinks /><button className="ca-pill" onClick={copyAddress} aria-label="Copy contract address"><span className="ca-pill-dot" />CA: {address ? 'READY' : 'LAUNCHES SOON'}<Copy size={13} /></button></div>
+        <div className="nav-actions"><SocialLinks /><button className="ca-pill" onClick={copyAddress} aria-label="Copy contract address"><span className="ca-pill-dot" />CA: {address ? 'READY' : 'LAUNCHING JAN 20'}<Copy size={13} /></button></div>
         <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </nav>
     </header>
