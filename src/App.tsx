@@ -5,10 +5,9 @@ import { Analytics } from '@vercel/analytics/react';
 
 type GalleryItem = { src: string; alt: string; title: string; tag: string; className?: string };
 const allocations = [
-  { name: 'Liquidity', value: 75, detail: 'LP Pool', color: '#a5f23d' },
-  { name: 'Airdrop', value: 10, detail: 'For the early flock', color: '#2879ff' },
-  { name: 'Team holding', value: 10, detail: 'The builders', color: '#27d8c5' },
-  { name: 'Marketing', value: 5, detail: 'More neighborhood noise', color: '#b175ff' },
+  { name: 'Liquidity', value: 81, detail: '810M HUSS • LP Locked at T+0', color: '#a5f23d' },
+  { name: 'Airdrop & Bagwork', value: 12, detail: '120M HUSS • Jan 1–17 Snapshot & Raids', color: '#2879ff' },
+  { name: 'Marketing & Vault', value: 7, detail: '70M HUSS • Caller & Cabal Partnerships', color: '#b175ff' },
 ];
 const gallery: GalleryItem[] = [
   { src: ASSETS.hero, alt: 'Blue hoodie HUSS mascot at the moonlit neighborhood court', title: 'In this town', tag: 'THE COURT', className: 'gallery-tall' },
