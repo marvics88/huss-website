@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, Check, ChevronDown, Copy, ExternalLink, Menu, X } from 'lucide-react';
-import { ASSETS, CONTRACT_ADDRESS, EXPLORER_URL, SOCIALS } from './config';
+import { AIRDROP_URL, ASSETS, CONTRACT_ADDRESS, EXPLORER_URL, SOCIALS } from './config';
 import { Analytics } from '@vercel/analytics/react';
 
 type GalleryItem = { src: string; alt: string; title: string; tag: string; className?: string };
@@ -130,7 +130,7 @@ const videoRef = useRef<HTMLVideoElement | null>(null);
       <nav className="nav container" aria-label="Main navigation">
         <a className="brand" href="#top" aria-label="HUSS home"><img src={ASSETS.feather} alt="" /><span>$HUSS<span className="brand-dot">.</span></span></a>
         <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
-          <a href="#lore" onClick={() => setMenuOpen(false)}>Lore</a><a href="#tokenomics" onClick={() => setMenuOpen(false)}>Tokenomics</a><a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a><a href="#launch" onClick={() => setMenuOpen(false)}>Launch</a>
+          <a href="#lore" onClick={() => setMenuOpen(false)}>Lore</a><a href="#tokenomics" onClick={() => setMenuOpen(false)}>Tokenomics</a><a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a><a href="#launch" onClick={() => setMenuOpen(false)}>Launch</a><a href={AIRDROP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} style={{ color: '#a5f23d', fontWeight: 700 }}>Airdrop</a>
           <div className="mobile-social"><SocialLinks /></div>
         </div>
         <div className="nav-actions"><SocialLinks /><button className="ca-pill" onClick={copyAddress} aria-label="Copy contract address"><span className="ca-pill-dot" />CA: {address ? 'READY' : 'LAUNCHING JAN 20'}<Copy size={13} /></button><button type="button" onClick={toggleAudio} className="ca-pill">{isMuted ? 'Sound Off' : 'Sound On'}</button></div>
