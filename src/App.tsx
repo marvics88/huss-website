@@ -5,7 +5,7 @@ import { Analytics } from '@vercel/analytics/react';
 
 type GalleryItem = { src: string; alt: string; title: string; tag: string; className?: string };
 const allocations = [
-  { name: 'Liquidity', value: 81, detail: '810M HUSS • LP Locked at T+0', color: '#a5f23d' },
+  { name: 'Liquidity', value: 80, detail: '800M HUSS • LP Locked at T+0', color: '#a5f23d' },
   { name: 'Airdrop & Bagwork', value: 12, detail: '120M HUSS • Jan 1–17 Snapshot & Raids', color: '#2879ff' },
   { name: 'Marketing & Vault', value: 8, detail: '80M HUSS • Caller & Cabal Partnerships', color: '#b175ff' },
 ];
@@ -15,7 +15,35 @@ const gallery: GalleryItem[] = [
   { src: ASSETS.hussmas, alt: 'Merry HUSSMAS on a festive basketball court', title: 'Merry HUSSMAS', tag: 'SEASONAL DROP' },
   { src: ASSETS.neighborhood, alt: 'Nighttime neighborhood with green cars', title: 'The neighborhood', tag: 'LATE NIGHT LORE' },
 ];
-
+const roadmap = [
+  {
+    phase: 'PHASE 01 • JAN 1 – JAN 17',
+    title: 'Airdrop & Founding 100 OGs',
+    points: [
+      '17-day wallet registration opens on airdrop.HussHero.online',
+      'First 100 verified wallets lock Founding OG status (1.5x boost)',
+      'Daily X raid drills & community meme push across Robinhood Chain',
+    ],
+  },
+  {
+    phase: 'PHASE 02 • JAN 20',
+    title: 'Fair Launch & Claim Portal',
+    points: [
+      'Direct contract deployment on Robinhood Chain (Chain ID: 4663)',
+      '800M HUSS added to Liquidity Pool & LP locked at T+0',
+      'Airdrop Claim Portal opens at T+1 hour (paste wallet & claim)',
+    ],
+  },
+  {
+    phase: 'PHASE 03 • POST-LAUNCH',
+    title: 'Bagwork-to-Earn Hub',
+    points: [
+      '5-Link X Submission Portal goes live for all raiders',
+      'Live public leaderboard tracking points per verified X post',
+      'Weekly HUSS payouts & DEX tracker trending campaigns',
+    ],
+  },
+];
 function App() {
   const [toast, setToast] = useState('');
   const [active, setActive] = useState<GalleryItem | null>(null);
@@ -138,7 +166,7 @@ const videoRef = useRef<HTMLVideoElement | null>(null);
 
       <section id="tokenomics" className="section token-section">
         <div className="container"><div className="section-heading token-heading"><div><span className="kicker">02 / THE SPLIT</span><h2>Everybody<br /><em>gets a piece.</em></h2></div><div className="token-total"><span>ALLOCATION</span><strong>100<small>%</small></strong><i>Whole block. Full circle.</i></div></div>
-          <div className="token-layout"><div className="donut-area"><div className="donut" role="img" aria-label="Token allocation: 75 percent liquidity, 10 percent airdrop, 10 percent team holding, 5 percent marketing" style={{ background: 'conic-gradient(#a5f23d 0% 75%, #2879ff 75% 85%, #27d8c5 85% 95%, #b175ff 95% 100%)' }}><div className="donut-hole"><span>THE SPLIT</span><strong>{hovered === null ? '100%' : `${allocations[hovered].value}%`}</strong><small>{hovered === null ? 'NO FUNNY MATH' : allocations[hovered].name.toUpperCase()}</small></div></div><span className="donut-caption"><i /> TOTAL SUPPLY ALLOCATION</span></div>
+          <div className="token-layout"><div className="donut-area"><div className="donut" role="img" aria-label="Token allocation: 80 percent liquidity, 12 percent airdrop, 8 percent marketing" style={{ background: 'conic-gradient(#a5f23d 0% 75%, #2879ff 75% 85%, #27d8c5 85% 95%, #b175ff 95% 100%)' }}><div className="donut-hole"><span>THE SPLIT</span><strong>{hovered === null ? '100%' : `${allocations[hovered].value}%`}</strong><small>{hovered === null ? 'NO FUNNY MATH' : allocations[hovered].name.toUpperCase()}</small></div></div><span className="donut-caption"><i /> TOTAL SUPPLY ALLOCATION</span></div>
             <div className="allocation-list">{allocations.map((item, i) => <button key={item.name} className={`allocation ${hovered === i ? 'allocation-active' : ''}`} onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)} onFocus={() => setHovered(i)} onBlur={() => setHovered(null)}><span className="allocation-index">0{i + 1}</span><span className="allocation-name"><i style={{ background: item.color }} />{item.name}<small>{item.detail}</small></span><strong>{item.value}<small>%</small></strong><ArrowRight className="allocation-arrow" size={16} /></button>)}</div></div>
           <p className="token-footnote">Final allocation mechanics and liquidity details are subject to the deployed contract. Contract verification details will follow at deployment.</p>
         </div>
