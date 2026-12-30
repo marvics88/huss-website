@@ -137,7 +137,7 @@ const videoRef = useRef<HTMLVideoElement | null>(null);
         <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </nav>
     </header>
-
+<a href={AIRDROP_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">Register for Airdrop</a>
     <main id="top">
       <section className="hero container">
         <div className="hero-copy">
