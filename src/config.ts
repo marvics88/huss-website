@@ -1,7 +1,7 @@
 // Paste the deployed contract address here. The launch UI and copy buttons update automatically.
 export const CONTRACT_ADDRESS = '';
 // Paste the matching Robinhood Chain explorer URL here at deployment.
-export const EXOLORER_URL = '';
+export const EXPLORER_URL = '';
 export const AIRDROP_URL = 'https://airdrop.HussHero.online';
 
 export const ASSETS = {
