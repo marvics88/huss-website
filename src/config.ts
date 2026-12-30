@@ -5,7 +5,7 @@ export const EXPLORER_URL = '';
 export const AIRDROP_URL = 'https://airdrop.HussHero.online';
 
 export const ASSETS = {
-  hussboy: '/assets/IMG_1177.jpg',
+  feather: '/assets/IMG_1177.jpeg',
   hero: '/assets/IMG_1141.jpg',
   hodl: '/assets/E8625201-C015-419F-8267-A8501428B685.jpeg',
   hussmas: '/assets/57B06A1A-621A-46D7-B55A-C999CD48F00B.jpg',
